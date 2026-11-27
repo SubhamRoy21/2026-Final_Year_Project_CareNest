@@ -1,0 +1,113 @@
+
+.client-login-page {
+    min-height: 100vh;
+    background: #f5f8fb;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 20px;
+}
+
+.client-login-card {
+    width: 100%;
+    max-width: 440px;
+    background: white;
+    padding: 40px;
+    border-radius: 14px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.05);
+}
+
+.client-login-card > .logo {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 30px;
+}
+
+.client-login-card h1 {
+    text-align: center;
+    color: #172b3a;
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+.login-subtitle {
+    text-align: center;
+    color: #64748b;
+    font-size: 14px;
+    margin-bottom: 30px;
+}
+
+.login-field {
+    margin-bottom: 20px;
+}
+
+.login-field label {
+    display: block;
+    color: #172b3a;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.login-field input {
+    width: 100%;
+    padding: 13px 14px;
+    border: 1px solid #dce5ed;
+    border-radius: 8px;
+    font-size: 14px;
+    font-family: inherit;
+    outline: none;
+    color: #172b3a;
+}
+
+.login-field input:focus {
+    border-color: #176b87;
+    box-shadow: 0 0 0 3px rgba(23,107,135,0.1);
+}
+
+.client-login-btn {
+    width: 100%;
+    padding: 13px;
+    background: #176b87;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    margin-top: 5px;
+    transition: 0.3s ease;
+}
+
+.client-login-btn:hover {
+    background: #12566d;
+}
+
+.login-bottom {
+    text-align: center;
+    color: #64748b;
+    font-size: 14px;
+    margin-top: 25px;
+}
+
+.login-bottom a {
+    color: #176b87;
+    font-weight: 600;
+}
+
+.login-back {
+    display: block;
+    text-align: center;
+    color: #176b87;
+    font-size: 13px;
+    font-weight: 600;
+    margin-top: 20px;
+}
+
+@media (max-width: 500px) {
+    .client-login-card {
+        padding: 30px 22px;
+    }
+}
