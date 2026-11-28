@@ -446,3 +446,95 @@
     margin-left: auto;
   }
 }
+
+/* CLIENT CARE REQUESTS */
+
+.hr-requests-panel {
+  margin-bottom: 30px;
+}
+
+.hr-request-summary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  margin: 22px 0;
+}
+
+.hr-request-summary > div {
+  background: #f5f8fb;
+  border: 1px solid #e2eaf0;
+  border-radius: 9px;
+  padding: 15px 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.hr-request-summary span {
+  color: #71808f;
+  font-size: 13px;
+}
+
+.hr-request-summary strong {
+  color: #102d47;
+  font-size: 22px;
+}
+
+.hr-requests-table {
+  min-width: 950px;
+}
+
+.hr-requests-table td {
+  vertical-align: middle;
+}
+
+.hr-request-status {
+  min-width: 125px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid #e2eaf0;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  outline: none;
+}
+
+.hr-request-status.pending {
+  background: #fff5e6;
+  color: #b7791f;
+}
+
+.hr-request-status.under-review {
+  background: #eaf4ff;
+  color: #1677c8;
+}
+
+.hr-request-status.assigned {
+  background: #e9f8f1;
+  color: #21845e;
+}
+
+.hr-empty-requests {
+  text-align: center;
+  padding: 45px 15px;
+}
+
+.hr-empty-requests span {
+  font-size: 38px;
+}
+
+.hr-empty-requests h3 {
+  color: #102d47;
+  margin: 10px 0 5px;
+}
+
+.hr-empty-requests p {
+  color: #71808f;
+  font-size: 13px;
+}
+
+@media (max-width: 600px) {
+  .hr-request-summary {
+    grid-template-columns: 1fr;
+  }
+}

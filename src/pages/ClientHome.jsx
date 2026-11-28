@@ -1,259 +1,429 @@
 
-import { useState } from 'react';
-import { Link } from 'react-router-dom';
-import '../ClientHome.css';
+import { useNavigate, Link } from 'react-router-dom';
 
 function ClientHome() {
-  const [submitted, setSubmitted] = useState(false);
+  const navigate = useNavigate();
 
-  function handleRequest(event) {
-    event.preventDefault();
-    setSubmitted(true);
+  const client = JSON.parse(
+    localStorage.getItem('carenestCurrentClient') || 'null'
+  );
+
+  const clientName = client?.name || 'Client';
+
+  // GET REQUESTS BELONGING TO THE CURRENT CLIENT
+  const allRequests = JSON.parse(
+    localStorage.getItem('carenestRequests') || '[]'
+  );
+
+  const clientRequests = allRequests.filter(
+    request => request.clientEmail === client?.email
+  );
+
+  const totalRequests = clientRequests.length;
+
+  const pendingRequests = clientRequests.filter(
+    request => request.status === 'Pending'
+  ).length;
+
+  // DISPLAY THE MOST RECENT THREE REQUESTS
+  const recentRequests = [...clientRequests]
+    .sort(
+      (a, b) =>
+        new Date(b.submittedAt) - new Date(a.submittedAt)
+    )
+    .slice(0, 3);
+
+  function formatDate(date) {
+    return new Date(date).toLocaleDateString('en-IN', {
+      day: 'numeric',
+      month: 'short',
+      year: 'numeric'
+    });
+  }
+
+  function getCareIcon(careType) {
+    const icons = {
+      'Elderly Care': '🏥',
+      'Patient Care': '🩺',
+      'Post-Surgery Care': '❤️',
+      'Disability Support': '🤝',
+      'Child Care': '👶',
+      'Other': '📋'
+    };
+
+    return icons[careType] || '📋';
+  }
+
+  function getStatusClass(status) {
+    if (status === 'Pending') return 'pending';
+    if (status === 'Under Review') return 'review';
+    if (status === 'Assigned') return 'assigned-status';
+
+    return 'pending';
+  }
+
+  function handleLogout() {
+    localStorage.removeItem('carenestCurrentClient');
+    navigate('/client-login');
   }
 
   return (
-    <div className="client-home-page">
+    <div className="client-dashboard">
 
-      {/* Client Navbar */}
-      <header className="client-navbar">
+      {/* SIDEBAR */}
+      <aside className="client-sidebar">
 
-        <Link to="/" className="logo">
-          <span className="logo-icon">✦</span>
-          Care<span>Nest</span>
+        <Link to="/" className="client-brand">
+          <span>✦</span> Care<span>Nest</span>
         </Link>
 
-        <nav>
-          <a href="#overview">Overview</a>
-          <a href="#care-request">Care Request</a>
-          <a href="#how-it-works">How It Works</a>
+        <div className="client-sidebar-label">CLIENT MENU</div>
+
+        <nav className="client-side-nav">
+          <a href="#overview" className="client-nav-link active">
+            <span>▦</span> Overview
+          </a>
+
+          <Link to="/my-requests" className="client-nav-link">
+            <span>📋</span> My Requests
+          </Link>
+
+          <a href="#caregivers" className="client-nav-link">
+            <span>👥</span> Recommended Caregivers
+          </a>
+
+          <a href="#assigned" className="client-nav-link">
+            <span>🤝</span> Assigned Caregiver
+          </a>
+
+          <a href="#profile" className="client-nav-link">
+            <span>👤</span> My Profile
+          </a>
         </nav>
 
-        <div className="client-nav-right">
-          <span className="client-user">Client</span>
-          <Link to="/" className="client-logout">
-            Logout
-          </Link>
-        </div>
-
-      </header>
-
-
-      <main className="client-container">
-
-        {/* Welcome Section */}
-        <section className="client-welcome" id="overview">
-
-          <div>
-            <p className="client-eyebrow">CLIENT PORTAL</p>
-
-            <h1>Welcome to CareNest.</h1>
-
-            <p>
-              Find suitable caregivers and manage your care
-              requirements from one place.
-            </p>
-
-            <a href="#care-request" className="client-primary-btn">
-              Post a Care Request →
+        <div className="client-sidebar-bottom">
+          <div className="client-help-card">
+            <span>💬</span>
+            <b>Need assistance?</b>
+            <p>Our team is here to help you.</p>
+            <a href="mailto:support@carenest.example">
+              Contact Support →
             </a>
           </div>
 
-          <div className="welcome-side-card">
-            <span>✦</span>
-            <h3>Care made simpler.</h3>
-            <p>
-              Tell us what kind of care you need.
-              Our HR team will help identify suitable caregivers.
-            </p>
+          <button className="client-logout" onClick={handleLogout}>
+            <span>↪</span> Logout
+          </button>
+        </div>
+
+      </aside>
+
+      {/* MAIN CONTENT */}
+      <main className="client-main">
+
+        {/* TOPBAR */}
+        <header className="client-topbar">
+          <div>
+            <span className="client-breadcrumb">
+              Client Portal / Overview
+            </span>
           </div>
 
-        </section>
+          <div className="client-top-profile">
+            <div className="client-notification">♧</div>
 
+            <div className="client-top-avatar">
+              {clientName.charAt(0).toUpperCase()}
+            </div>
 
-        {/* Overview Cards */}
-        <section className="client-overview-grid">
-
-          <div className="client-info-card">
-            <small>Care Requests</small>
-            <strong>0</strong>
-            <p>Your submitted requests</p>
-          </div>
-
-          <div className="client-info-card">
-            <small>Assigned Caregivers</small>
-            <strong>0</strong>
-            <p>Caregivers assigned to you</p>
-          </div>
-
-          <div className="client-info-card">
-            <small>Request Status</small>
-            <strong className="pending-text">Not Submitted</strong>
-            <p>Your current request status</p>
-          </div>
-
-        </section>
-
-
-
-        <section className="client-request-section" id="care-request">
-
-          <div className="client-section-heading">
             <div>
-              <p className="client-eyebrow">GET STARTED</p>
-              <h2>Post a Care Request</h2>
-              <p>
-                Share your care requirements so our HR team
-                can find suitable caregivers.
-              </p>
+              <b>{clientName}</b>
+              <small>Client Account</small>
             </div>
           </div>
+        </header>
 
-          <div className="client-request-card">
+        <div className="client-content" id="overview">
 
-            {submitted ? (
+          {/* WELCOME */}
+          <section className="client-welcome">
+            <div>
+              <p className="small-heading">YOUR CARE SPACE</p>
+              <h1>Welcome back, {clientName}!</h1>
+              <p>
+                Manage your care requests and find the right
+                caregiver for your needs.
+              </p>
+            </div>
 
-              <div className="request-success">
-                <div className="success-symbol">✓</div>
-                <h3>Request Submitted!</h3>
-                <p>
-                  Your care requirements have been recorded
-                  for this demonstration. Our HR team will
-                  review your request.
-                </p>
-                <button
-                  onClick={() => setSubmitted(false)}
-                  className="client-secondary-btn"
-                >
-                  Submit Another Request
-                </button>
+            <Link to="/client-request" className="client-primary-btn">
+              + Post a Care Request
+            </Link>
+          </section>
+
+          {/* STATISTICS */}
+          <section className="client-stat-grid">
+
+            <div className="client-stat-card">
+              <div className="client-stat-icon blue">📋</div>
+              <small>Total Requests</small>
+              <strong>{totalRequests.toString().padStart(2, '0')}</strong>
+              <span>All submitted requests</span>
+            </div>
+
+            <div className="client-stat-card">
+              <div className="client-stat-icon orange">⌛</div>
+              <small>Pending Requests</small>
+              <strong>{pendingRequests.toString().padStart(2, '0')}</strong>
+              <span>Awaiting HR review</span>
+            </div>
+
+            <div className="client-stat-card">
+              <div className="client-stat-icon green">✓</div>
+              <small>Active Assignments</small>
+              <strong>01</strong>
+              <span>Currently assigned</span>
+            </div>
+
+            <div className="client-stat-card">
+              <div className="client-stat-icon purple">👥</div>
+              <small>Recommended Caregivers</small>
+              <strong>06</strong>
+              <span>Based on care requirements</span>
+            </div>
+
+          </section>
+
+          {/* REQUESTS AND QUICK ACTIONS */}
+          <section className="client-main-grid">
+
+            <div className="client-panel" id="requests">
+
+              <div className="client-panel-heading">
+                <div>
+                  <h2>Recent Care Requests</h2>
+                  <p>Overview of your submitted requests</p>
+                </div>
+
+                <Link to='/my-requests'>View All →</Link>
               </div>
 
-            ) : (
+              <div className="client-request-list">
 
-              <form onSubmit={handleRequest}>
+                {recentRequests.length > 0 ? (
+                  recentRequests.map(request => (
+                    <div className="client-request-item" key={request.id}>
 
-                <div className="client-form-grid">
+                      <div className="request-symbol">
+                        {getCareIcon(request.careType)}
+                      </div>
 
-                  <div className="client-form-field">
-                    <label>Type of Care Required</label>
-                    <select required defaultValue="">
-                      <option value="" disabled>Select care type</option>
-                      <option>Elderly Care</option>
-                      <option>Patient Care</option>
-                      <option>Dementia Care</option>
-                      <option>Post-Surgery Care</option>
-                      <option>Personal Assistance</option>
-                    </select>
+                      <div className="request-info">
+                        <b>{request.careType}</b>
+                        <small>
+                          Requested on {formatDate(request.submittedAt)}
+                        </small>
+                      </div>
+
+                      <span className={`request-status ${getStatusClass(request.status)}`}>
+                        {request.status}
+                      </span>
+
+                    </div>
+                  ))
+                ) : (
+                  <div className="client-empty-requests">
+                    <span>📋</span>
+                    <h3>No care requests yet</h3>
+                    <p>
+                      Submit your first care request to get started.
+                    </p>
+                    <Link to="/client-request" className="client-primary-btn">
+                      + Create Request
+                    </Link>
                   </div>
+                )}
 
-                  <div className="client-form-field">
-                    <label>Location</label>
-                    <input
-                      type="text"
-                      placeholder="Enter your location"
-                      required
-                    />
-                  </div>
+              </div>
 
-                  <div className="client-form-field">
-                    <label>Preferred Schedule</label>
-                    <select required defaultValue="">
-                      <option value="" disabled>Select schedule</option>
-                      <option>Morning</option>
-                      <option>Afternoon</option>
-                      <option>Night</option>
-                      <option>Full Day</option>
-                    </select>
-                  </div>
+            </div>
 
-                  <div className="client-form-field">
-                    <label>Duration</label>
-                    <select required defaultValue="">
-                      <option value="" disabled>Select duration</option>
-                      <option>Short Term</option>
-                      <option>Long Term</option>
-                      <option>Temporary</option>
-                    </select>
-                  </div>
+            <div className="client-panel client-quick-panel">
 
+              <div className="client-panel-heading">
+                <div>
+                  <h2>Quick Actions</h2>
+                  <p>Manage your care easily</p>
                 </div>
+              </div>
 
-                <div className="client-form-field">
-                  <label>Special Requirements</label>
-                  <textarea
-                    placeholder="Describe the patient's needs, required skills or any other important information..."
-                    rows="4"
-                    required
-                  />
+              <Link to="/client-request" className="client-action-item">
+                <span>＋</span>
+                <div>
+                  <b>Post a Care Request</b>
+                  <small>Tell us what care you need</small>
                 </div>
+                <strong>→</strong>
+              </Link>
 
-                <button type="submit" className="client-primary-btn">
-                  Submit Care Request →
-                </button>
+              <a href="#caregivers" className="client-action-item">
+                <span>👥</span>
+                <div>
+                  <b>Explore Caregivers</b>
+                  <small>View suitable caregiver profiles</small>
+                </div>
+                <strong>→</strong>
+              </a>
 
-              </form>
+              <a href="#profile" className="client-action-item">
+                <span>👤</span>
+                <div>
+                  <b>Update Profile</b>
+                  <small>Manage your personal details</small>
+                </div>
+                <strong>→</strong>
+              </a>
 
-            )}
-
-          </div>
-
-        </section>
-
-
-        {/* How It Works */}
-        <section className="client-how-section" id="how-it-works">
-
-          <div className="client-section-heading">
-            <p className="client-eyebrow">SIMPLE PROCESS</p>
-            <h2>How CareNest Works</h2>
-            <p>
-              Getting the right caregiving support starts with
-              a few simple steps.
-            </p>
-          </div>
-
-          <div className="client-steps-grid">
-
-            <div className="client-step-card">
-              <span>01</span>
-              <h3>Submit Requirements</h3>
-              <p>
-                Tell us about the type of care and support you need.
-              </p>
             </div>
 
-            <div className="client-step-card">
-              <span>02</span>
-              <h3>HR Review</h3>
-              <p>
-                Our HR team reviews your requirements and identifies
-                suitable caregivers.
-              </p>
+          </section>
+
+          {/* RECOMMENDED CAREGIVERS */}
+          <section className="client-panel client-caregiver-panel" id="caregivers">
+
+            <div className="client-panel-heading">
+              <div>
+                <h2>Recommended Caregivers</h2>
+                <p>Suggested based on your care requirements</p>
+              </div>
+
+              <span className="recommendation-label">
+                DEMO RECOMMENDATIONS
+              </span>
             </div>
 
-            <div className="client-step-card">
-              <span>03</span>
-              <h3>Caregiver Assignment</h3>
-              <p>
-                The HR team finalizes a suitable caregiver for your needs.
-              </p>
+            <div className="client-caregiver-grid">
+
+              <div className="client-caregiver-card">
+                <div className="caregiver-avatar">AS</div>
+                <h3>Anita Sharma</h3>
+                <p>Elderly Care Specialist</p>
+                <div className="caregiver-details">
+                  <span>5 Years Experience</span>
+                  <span>Kolkata</span>
+                </div>
+                <div className="caregiver-match">
+                  <span>Match Score</span>
+                  <b>96%</b>
+                </div>
+              </div>
+
+              <div className="client-caregiver-card">
+                <div className="caregiver-avatar">MK</div>
+                <h3>Meena Kumari</h3>
+                <p>Patient Care Specialist</p>
+                <div className="caregiver-details">
+                  <span>4 Years Experience</span>
+                  <span>Kolkata</span>
+                </div>
+                <div className="caregiver-match">
+                  <span>Match Score</span>
+                  <b>92%</b>
+                </div>
+              </div>
+
+              <div className="client-caregiver-card">
+                <div className="caregiver-avatar">PS</div>
+                <h3>Priya Singh</h3>
+                <p>Post-Surgery Care</p>
+                <div className="caregiver-details">
+                  <span>6 Years Experience</span>
+                  <span>Howrah</span>
+                </div>
+                <div className="caregiver-match">
+                  <span>Match Score</span>
+                  <b>88%</b>
+                </div>
+              </div>
+
             </div>
 
-          </div>
+          </section>
 
-        </section>
+          {/* ASSIGNED CAREGIVER */}
+          <section className="client-panel assigned-panel" id="assigned">
 
-      </main>
+            <div className="client-panel-heading">
+              <div>
+                <h2>Assigned Caregiver</h2>
+                <p>Your currently assigned care professional</p>
+              </div>
 
+              <span className="request-status assigned-status">
+                Active
+              </span>
+            </div>
 
-      {/* Footer */}
-      <footer className="client-footer">
-        <div>
-          © 2026 CareNest · Client Portal
+            <div className="assigned-caregiver-content">
+
+              <div className="caregiver-avatar assigned-avatar">SD</div>
+
+              <div className="assigned-caregiver-info">
+                <h3>Sunita Das</h3>
+                <p>Experienced Patient Caregiver</p>
+                <span>3 Years Experience · Howrah</span>
+              </div>
+
+              <div className="assigned-caregiver-meta">
+                <small>Care Type</small>
+                <b>Regular Patient Care</b>
+              </div>
+
+              <div className="assigned-caregiver-meta">
+                <small>Assignment Status</small>
+                <b className="active-text">Currently Active</b>
+              </div>
+
+            </div>
+
+          </section>
+
+          {/* PROFILE */}
+          <section className="client-panel client-profile-panel" id="profile">
+
+            <div className="client-panel-heading">
+              <div>
+                <h2>My Profile</h2>
+                <p>Your registered account information</p>
+              </div>
+            </div>
+
+            <div className="client-profile-details">
+              <div>
+                <small>Full Name</small>
+                <b>{client?.name || 'Not available'}</b>
+              </div>
+
+              <div>
+                <small>Email Address</small>
+                <b>{client?.email || 'Not available'}</b>
+              </div>
+
+              <div>
+                <small>Phone Number</small>
+                <b>{client?.phone || 'Not available'}</b>
+              </div>
+            </div>
+
+          </section>
+
+          <footer className="client-footer">
+            © 2026 CareNest · Client Portal
+            <span>Care made simpler. People made priority.</span>
+          </footer>
+
         </div>
-        <Link to="/">Back to Home</Link>
-      </footer>
-
+      </main>
     </div>
   );
 }

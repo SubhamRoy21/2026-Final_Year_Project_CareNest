@@ -1,21 +1,63 @@
 
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import DashboardNavbar from '../components/DashboardNavbar';
 
 function Dashboard() {
+  // LOAD CLIENT REQUESTS
+  const [clientRequests, setClientRequests] = useState(() => {
+    return JSON.parse(
+      localStorage.getItem('carenestRequests') || '[]'
+    );
+  });
+
+  // UPDATE REQUEST STATUS
+  function handleStatusChange(requestId, newStatus) {
+    const updatedRequests = clientRequests.map(request =>
+      request.id === requestId
+        ? { ...request, status: newStatus }
+        : request
+    );
+
+    setClientRequests(updatedRequests);
+
+    localStorage.setItem(
+      'carenestRequests',
+      JSON.stringify(updatedRequests)
+    );
+  }
+
+  function formatDate(date) {
+    return new Date(date).toLocaleDateString('en-IN', {
+      day: 'numeric',
+      month: 'short',
+      year: 'numeric'
+    });
+  }
+
+  const pendingCount = clientRequests.filter(
+    request => request.status === 'Pending'
+  ).length;
+
+  const reviewCount = clientRequests.filter(
+    request => request.status === 'Under Review'
+  ).length;
+
+  const assignedCount = clientRequests.filter(
+    request => request.status === 'Assigned'
+  ).length;
+
   return (
-    <div className="dashboard-page">
+    <>
       <DashboardNavbar />
 
       <main className="dashboard-container">
 
-        {/* Dashboard Heading */}
+        {/* DASHBOARD HEADING */}
         <div className="dashboard-title">
           <div>
             <p className="small-heading">HR MANAGEMENT</p>
-
             <h1>Good morning, Admin.</h1>
-
             <p>
               Here is today's caregiver workforce overview.
             </p>
@@ -26,7 +68,7 @@ function Dashboard() {
           </button>
         </div>
 
-        {/* Statistics */}
+        {/* STATISTICS */}
         <div className="stat-grid">
 
           <div className="stat-card">
@@ -57,7 +99,116 @@ function Dashboard() {
 
         </div>
 
-        {/* Performance and Open Shifts */}
+        {/* CLIENT CARE REQUESTS */}
+        <div className="panel hr-requests-panel">
+
+          <div className="panel-header">
+            <div>
+              <h3>Client Care Requests</h3>
+              <p>Review and manage submitted client requirements</p>
+            </div>
+
+            <strong className="blue-number">
+              {clientRequests.length}
+            </strong>
+          </div>
+
+          <div className="hr-request-summary">
+            <div>
+              <span>Pending</span>
+              <strong>{pendingCount}</strong>
+            </div>
+
+            <div>
+              <span>Under Review</span>
+              <strong>{reviewCount}</strong>
+            </div>
+
+            <div>
+              <span>Assigned</span>
+              <strong>{assignedCount}</strong>
+            </div>
+          </div>
+
+          {clientRequests.length > 0 ? (
+
+            <div className="table-wrapper">
+              <table className="hr-requests-table">
+                <thead>
+                  <tr>
+                    <th>Patient</th>
+                    <th>Client Email</th>
+                    <th>Care Type</th>
+                    <th>Location</th>
+                    <th>Schedule</th>
+                    <th>Submitted</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+
+                <tbody>
+                  {clientRequests
+                    .slice()
+                    .sort(
+                      (a, b) =>
+                        new Date(b.submittedAt) -
+                        new Date(a.submittedAt)
+                    )
+                    .map(request => (
+                      <tr key={request.id}>
+                        <td>
+                          <b>{request.patientName}</b>
+                        </td>
+
+                        <td>{request.clientEmail}</td>
+
+                        <td>{request.careType}</td>
+
+                        <td>{request.location}</td>
+
+                        <td>{request.schedule}</td>
+
+                        <td>{formatDate(request.submittedAt)}</td>
+
+                        <td>
+                          <select
+                            className={`hr-request-status ${request.status
+                              .toLowerCase()
+                              .replace(' ', '-')}`}
+                            value={request.status}
+                            onChange={e =>
+                              handleStatusChange(
+                                request.id,
+                                e.target.value
+                              )
+                            }
+                          >
+                            <option value="Pending">Pending</option>
+                            <option value="Under Review">Under Review</option>
+                            <option value="Assigned">Assigned</option>
+                          </select>
+                        </td>
+                      </tr>
+                    ))}
+                </tbody>
+              </table>
+            </div>
+
+          ) : (
+
+            <div className="hr-empty-requests">
+              <span>📋</span>
+              <h3>No client requests yet</h3>
+              <p>
+                Client care requests will appear here after submission.
+              </p>
+            </div>
+
+          )}
+
+        </div>
+
+        {/* PERFORMANCE AND OPEN SHIFTS */}
         <div className="dashboard-grid">
 
           <div className="panel performance-panel">
@@ -108,7 +259,7 @@ function Dashboard() {
             </div>
           </div>
 
-          {/* Open Shifts */}
+          {/* OPEN SHIFTS */}
           <div className="panel">
 
             <div className="panel-header">
@@ -141,7 +292,7 @@ function Dashboard() {
           </div>
         </div>
 
-        {/* Recommended Caregivers */}
+        {/* RECOMMENDED CAREGIVERS */}
         <div className="panel recommendation-panel">
 
           <div className="panel-header">
@@ -175,9 +326,7 @@ function Dashboard() {
                   <td>Kolkata</td>
                   <td>5 Years</td>
                   <td className="match-score">96%</td>
-                  <td>
-                    <span className="status">Available</span>
-                  </td>
+                  <td><span className="status">Available</span></td>
                 </tr>
 
                 <tr>
@@ -186,9 +335,7 @@ function Dashboard() {
                   <td>Kolkata</td>
                   <td>4 Years</td>
                   <td className="match-score">91%</td>
-                  <td>
-                    <span className="status">Available</span>
-                  </td>
+                  <td><span className="status">Available</span></td>
                 </tr>
 
                 <tr>
@@ -197,9 +344,7 @@ function Dashboard() {
                   <td>Kolkata</td>
                   <td>6 Years</td>
                   <td className="match-score">87%</td>
-                  <td>
-                    <span className="assigned">Assigned</span>
-                  </td>
+                  <td><span className="assigned">Assigned</span></td>
                 </tr>
 
                 <tr>
@@ -208,16 +353,14 @@ function Dashboard() {
                   <td>Howrah</td>
                   <td>3 Years</td>
                   <td className="match-score">82%</td>
-                  <td>
-                    <span className="status">Available</span>
-                  </td>
+                  <td><span className="status">Available</span></td>
                 </tr>
               </tbody>
             </table>
           </div>
         </div>
 
-        {/* HR Modules */}
+        {/* HR MODULES */}
         <h2 className="modules-title">HR Modules</h2>
 
         <div className="module-grid">
@@ -282,10 +425,10 @@ function Dashboard() {
 
       <footer className="dashboard-footer">
         <div className="copyright">
-          © 2026 CareNest · Final Year Project
+          © 2026 CareNest HR · Final Year Project
         </div>
       </footer>
-    </div>
+    </>
   );
 }
 

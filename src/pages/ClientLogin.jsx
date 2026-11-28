@@ -1,67 +1,241 @@
 
-import { useNavigate, Link } from 'react-router-dom';
-import '../ClientLogin.css';
+import { useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
 
 function ClientLogin() {
+  const [isRegister, setIsRegister] = useState(false);
+
+  const [formData, setFormData] = useState({
+    name: '',
+    phone: '',
+    email: '',
+    password: '',
+    confirmPassword: ''
+  });
+
   const navigate = useNavigate();
 
-  function handleLogin(event) {
-    event.preventDefault();
+  function handleChange(e) {
+    setFormData({
+      ...formData,
+      [e.target.name]: e.target.value
+    });
+  }
 
-    // Temporary authentication bypass
+  function handleSubmit(e) {
+    e.preventDefault();
+
+    const clients = JSON.parse(
+      localStorage.getItem('carenestClients') || '[]'
+    );
+
+    const email = formData.email.trim().toLowerCase();
+
+    // REGISTRATION
+    if (isRegister) {
+
+      if (formData.password !== formData.confirmPassword) {
+        alert('Passwords do not match!');
+        return;
+      }
+
+      const existingClient = clients.find(
+        client => client.email === email
+      );
+
+      if (existingClient) {
+        alert('An account with this email already exists!');
+        return;
+      }
+
+      const newClient = {
+        name: formData.name,
+        phone: formData.phone,
+        email: email,
+        password: formData.password
+      };
+
+      clients.push(newClient);
+
+      localStorage.setItem(
+        'carenestClients',
+        JSON.stringify(clients)
+      );
+
+      alert('Account created successfully! Please login.');
+
+      setIsRegister(false);
+
+      setFormData({
+        name: '',
+        phone: '',
+        email: email,
+        password: '',
+        confirmPassword: ''
+      });
+
+      return;
+    }
+
+    // LOGIN
+    const matchedClient = clients.find(
+      client =>
+        client.email === email &&
+        client.password === formData.password
+    );
+
+    if (!matchedClient) {
+      alert('Invalid email or password!');
+      return;
+    }
+
+    localStorage.setItem(
+      'carenestCurrentClient',
+      JSON.stringify({
+        name: matchedClient.name,
+        email: matchedClient.email,
+        phone: matchedClient.phone
+      })
+    );
+
+    alert('Login successful! Welcome to CareNest.');
+
     navigate('/client-home');
   }
 
   return (
-    <div className="client-login-page">
+    <div className="client-auth-page">
 
-      <div className="client-login-card">
+      <div className="auth-container">
 
-        <Link to="/" className="logo">
-          <span className="logo-icon">✦</span>
-          Care<span>Nest</span>
-        </Link>
+        <div className="auth-info">
+          <p className="small-heading">CARENEST CLIENT PORTAL</p>
 
-        <h1>Welcome Back</h1>
+          <h1>
+            Quality care begins with the right connection.
+          </h1>
 
-        <p className="login-subtitle">
-          Login to access your client account.
-        </p>
+          <p>
+            Connect with suitable caregivers, submit your care
+            requirements and manage your caregiving journey
+            through one simple platform.
+          </p>
 
-        <form onSubmit={handleLogin}>
+          <div className="auth-benefits">
+            <div>✓ Find suitable caregivers</div>
+            <div>✓ Submit and track care requests</div>
+            <div>✓ Manage your care arrangements</div>
+          </div>
 
-          <div className="login-field">
+          <div className="auth-decoration">
+            <span>✦</span>
+            <div>
+              <b>CareNest</b>
+              <small>Care made simpler. People made priority.</small>
+            </div>
+          </div>
+        </div>
+
+        <div className="auth-form-section">
+
+          <div className="auth-form-header">
+            <span className="auth-icon">👤</span>
+
+            <h2>
+              {isRegister ? 'Create your account' : 'Welcome back'}
+            </h2>
+
+            <p>
+              {isRegister
+                ? 'Register to get started with CareNest.'
+                : 'Sign in to access your client account.'}
+            </p>
+          </div>
+
+          <form onSubmit={handleSubmit}>
+
+            {isRegister && (
+              <>
+                <label>Full Name</label>
+                <input
+                  type="text"
+                  name="name"
+                  placeholder="Enter your full name"
+                  value={formData.name}
+                  onChange={handleChange}
+                  required
+                />
+
+                <label>Phone Number</label>
+                <input
+                  type="tel"
+                  name="phone"
+                  placeholder="Enter your phone number"
+                  value={formData.phone}
+                  onChange={handleChange}
+                  required
+                />
+              </>
+            )}
+
             <label>Email Address</label>
             <input
               type="email"
-              placeholder="Enter your email address"
+              name="email"
+              placeholder="Enter your email"
+              value={formData.email}
+              onChange={handleChange}
               required
             />
-          </div>
 
-          <div className="login-field">
             <label>Password</label>
             <input
               type="password"
+              name="password"
               placeholder="Enter your password"
+              value={formData.password}
+              onChange={handleChange}
               required
             />
+
+            {isRegister && (
+              <>
+                <label>Confirm Password</label>
+                <input
+                  type="password"
+                  name="confirmPassword"
+                  placeholder="Confirm your password"
+                  value={formData.confirmPassword}
+                  onChange={handleChange}
+                  required
+                />
+              </>
+            )}
+
+            <button type="submit" className="auth-submit">
+              {isRegister ? 'Create Account →' : 'Login to CareNest →'}
+            </button>
+
+          </form>
+
+          <div className="auth-switch">
+            {isRegister
+              ? 'Already have an account?'
+              : "Don't have an account?"}
+
+            <button
+              type="button"
+              onClick={() => setIsRegister(!isRegister)}
+            >
+              {isRegister ? 'Login' : 'Create Account'}
+            </button>
           </div>
 
-          <button type="submit" className="client-login-btn">
-            Login →
-          </button>
+          <div className="auth-back">
+            <Link to="/signup">← Back to account selection</Link>
+          </div>
 
-        </form>
-
-        <p className="login-bottom">
-          New to CareNest?
-          <Link to="/signup"> Create an account</Link>
-        </p>
-
-        <Link to="/signup" className="login-back">
-          ← Back to account selection
-        </Link>
+        </div>
 
       </div>
 
