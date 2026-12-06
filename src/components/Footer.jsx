@@ -35,7 +35,7 @@ function Footer() {
       </div>
 
       <div className="copyright">
-        © 2026 CareNest HR · Final Year Project
+        © 2026 CareNest  · Final Year Project
       </div>
     </footer>
   );

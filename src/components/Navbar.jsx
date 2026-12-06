@@ -22,7 +22,7 @@ function Navbar() {
         </Link>
 
         <Link to="/dashboard" className="login-btn">
-          HR Login →
+          Admin Login →
         </Link>
       </div>
     </header>
