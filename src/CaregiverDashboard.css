@@ -1,0 +1,549 @@
+
+/* ================= CAREGIVER DASHBOARD ================= */
+
+.caregiver-dashboard {
+  min-height: 100vh;
+  background: #f5f9fc;
+  color: #172b3a;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* HEADER */
+
+.caregiver-dashboard-header {
+  min-height: 76px;
+  padding: 0 7%;
+  background: #ffffff;
+  border-bottom: 1px solid #e2eaf0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.caregiver-dashboard-brand {
+  color: #102d47;
+  font-size: 25px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.caregiver-dashboard-brand > span:first-child {
+  color: #1677c8;
+  margin-right: 5px;
+}
+
+.caregiver-dashboard-brand > span:nth-child(2) {
+  color: #1677c8;
+}
+
+.caregiver-dashboard-brand small {
+  margin-left: 12px;
+  padding-left: 12px;
+  border-left: 1px solid #e2eaf0;
+  color: #71808f;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.caregiver-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.caregiver-account-name {
+  color: #102d47;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.caregiver-header-actions button {
+  border: none;
+  background: #eef7fc;
+  color: #1677c8;
+  padding: 11px 19px;
+  border-radius: 7px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.caregiver-header-actions button:hover {
+  background: #1677c8;
+  color: #ffffff;
+}
+
+/* MAIN CONTAINER */
+
+.caregiver-dashboard-main {
+  width: 86%;
+  max-width: 1250px;
+  margin: 35px auto 60px;
+}
+
+/* WELCOME */
+
+.caregiver-welcome {
+  background: linear-gradient(120deg, #102d47, #1677c8);
+  border-radius: 14px;
+  padding: 38px 42px;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  box-shadow: 0 8px 24px rgba(16, 45, 71, 0.12);
+}
+
+.caregiver-welcome .small-heading {
+  color: #a9dcff;
+}
+
+.caregiver-welcome h1 {
+  font-size: 30px;
+  margin: 12px 0;
+}
+
+.caregiver-welcome p:last-child {
+  color: #e1effb;
+  font-size: 14px;
+  line-height: 1.7;
+  max-width: 650px;
+}
+
+.caregiver-welcome-icon {
+  width: 85px;
+  height: 85px;
+  min-width: 85px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40px;
+}
+
+/* SUMMARY CARDS */
+
+.caregiver-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  margin: 25px 0;
+}
+
+.caregiver-summary-card {
+  background: #ffffff;
+  padding: 22px;
+  border: 1px solid #e2eaf0;
+  border-radius: 11px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  box-shadow: 0 3px 12px rgba(16, 45, 71, 0.03);
+}
+
+.caregiver-summary-icon {
+  width: 46px;
+  height: 46px;
+  min-width: 46px;
+  border-radius: 10px;
+  background: #eef7fc;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+}
+
+.caregiver-summary-card h3 {
+  color: #71808f;
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 7px;
+}
+
+.caregiver-summary-card p {
+  color: #102d47;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+/* PROFILE SECTIONS */
+
+.caregiver-profile-section {
+  background: #ffffff;
+  padding: 30px;
+  border: 1px solid #e2eaf0;
+  border-radius: 12px;
+  margin-bottom: 22px;
+  box-shadow: 0 3px 12px rgba(16, 45, 71, 0.025);
+}
+
+.caregiver-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.small-heading {
+  color: #1677c8;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+}
+
+.caregiver-section-heading h2 {
+  color: #102d47;
+  font-size: 21px;
+  margin-top: 7px;
+}
+
+.read-only-label {
+  background: #eef7fc;
+  color: #1677c8;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* DETAILS GRID */
+
+.caregiver-details-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px 30px;
+}
+
+.caregiver-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.caregiver-detail span {
+  color: #71808f;
+  font-size: 12px;
+}
+
+.caregiver-detail strong {
+  color: #172b3a;
+  font-size: 14px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+/* SKILLS AND LANGUAGES */
+
+.caregiver-list-block {
+  margin-top: 28px;
+}
+
+.caregiver-list-block h3 {
+  color: #102d47;
+  font-size: 14px;
+  margin-bottom: 13px;
+}
+
+.caregiver-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.caregiver-tags span {
+  padding: 9px 14px;
+  border-radius: 6px;
+  background: #eef7fc;
+  color: #1677c8;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.caregiver-tags p {
+  color: #71808f;
+  font-size: 13px;
+}
+
+/* QUALIFICATIONS AND CERTIFICATIONS */
+
+.caregiver-record-list {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.caregiver-record-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 18px;
+  border: 1px solid #e2eaf0;
+  border-radius: 9px;
+  background: #ffffff;
+}
+
+.caregiver-record-icon {
+  width: 43px;
+  height: 43px;
+  min-width: 43px;
+  border-radius: 8px;
+  background: #eef7fc;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 21px;
+}
+
+.caregiver-record-card h3,
+.caregiver-assignment-card h3 {
+  color: #102d47;
+  font-size: 15px;
+  margin-bottom: 7px;
+}
+
+.caregiver-record-card p,
+.caregiver-assignment-card p {
+  color: #71808f;
+  font-size: 13px;
+  margin-bottom: 6px;
+  line-height: 1.5;
+}
+
+.caregiver-record-card small,
+.caregiver-assignment-card small {
+  color: #8a98a5;
+  font-size: 11px;
+}
+
+.caregiver-empty-message {
+  background: #f5f9fc;
+  padding: 18px;
+  border-radius: 8px;
+  color: #71808f;
+  font-size: 13px;
+}
+
+/* ASSIGNED CARE */
+
+.caregiver-assignment-card {
+  border: 1px solid #dcece6;
+  background: #f7fcfa;
+  border-radius: 9px;
+  padding: 20px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.assignment-status {
+  padding: 7px 12px;
+  background: #e3f6ed;
+  color: #20875f;
+  font-size: 11px;
+  font-weight: 700;
+  border-radius: 5px;
+  white-space: nowrap;
+}
+
+/* DOWNLOAD PROFILE */
+
+.caregiver-download-section {
+  background: #ffffff;
+  border: 1px solid #e2eaf0;
+  border-radius: 12px;
+  padding: 28px 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.caregiver-download-section h2 {
+  color: #102d47;
+  font-size: 19px;
+  margin-bottom: 8px;
+}
+
+.caregiver-download-section p {
+  color: #71808f;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.caregiver-download-section button {
+  background: #1677c8;
+  color: #ffffff;
+  border: none;
+  padding: 13px 20px;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: 0.2s;
+}
+
+.caregiver-download-section button:hover {
+  background: #105f9f;
+}
+
+/* FOOTER */
+
+.caregiver-dashboard-footer {
+  padding: 23px;
+  background: #102d47;
+  color: #d3e1ec;
+  text-align: center;
+  font-size: 12px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1000px) {
+  .caregiver-summary-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .caregiver-details-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .caregiver-dashboard-main {
+    width: 90%;
+  }
+}
+
+@media (max-width: 600px) {
+  .caregiver-dashboard-header {
+    padding: 15px 5%;
+    flex-wrap: wrap;
+  }
+
+  .caregiver-dashboard-brand {
+    font-size: 21px;
+  }
+
+  .caregiver-dashboard-brand small {
+    font-size: 10px;
+  }
+
+  .caregiver-header-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .caregiver-dashboard-main {
+    width: 92%;
+    margin-top: 22px;
+  }
+
+  .caregiver-welcome {
+    padding: 27px 22px;
+  }
+
+  .caregiver-welcome h1 {
+    font-size: 23px;
+  }
+
+  .caregiver-welcome-icon {
+    width: 55px;
+    height: 55px;
+    min-width: 55px;
+    font-size: 27px;
+  }
+
+  .caregiver-summary-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .caregiver-summary-card {
+    padding: 14px 10px;
+    gap: 9px;
+  }
+
+  .caregiver-summary-icon {
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+    font-size: 17px;
+  }
+
+  .caregiver-summary-card p {
+    font-size: 14px;
+  }
+
+  .caregiver-profile-section {
+    padding: 21px 17px;
+  }
+
+  .caregiver-section-heading h2 {
+    font-size: 18px;
+  }
+
+  .caregiver-details-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 20px 13px;
+  }
+
+  .caregiver-download-section {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 23px 18px;
+  }
+
+  .caregiver-assignment-card {
+    flex-direction: column;
+  }
+}
+
+/* PRINT / SAVE AS PDF */
+
+@media print {
+  body {
+    background: #ffffff;
+  }
+
+  .caregiver-dashboard {
+    background: #ffffff;
+  }
+
+  .caregiver-dashboard-header,
+  .caregiver-download-section button,
+  .caregiver-dashboard-footer {
+    display: none !important;
+  }
+
+  .caregiver-dashboard-main {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+  }
+
+  .caregiver-welcome {
+    background: #eef7fc !important;
+    color: #102d47 !important;
+    box-shadow: none;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .caregiver-welcome p {
+    color: #172b3a !important;
+  }
+
+  .caregiver-profile-section,
+  .caregiver-summary-card {
+    break-inside: avoid;
+    box-shadow: none;
+  }
+}

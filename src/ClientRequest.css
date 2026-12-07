@@ -238,3 +238,107 @@
     text-align: center;
   }
 }
+
+/* HR DECISION RESPONSE */
+
+.unable-status {
+  background: #fce8e6;
+  color: #b33d32;
+}
+
+.request-decision {
+  margin-top: 20px;
+  padding: 18px;
+  border-radius: 10px;
+}
+
+.unable-decision {
+  background: #fff9f0;
+  border: 1px solid #f1d5ad;
+  border-left: 4px solid #e69a32;
+}
+
+.assigned-decision {
+  background: #effaf5;
+  border: 1px solid #c5e9d8;
+  border-left: 4px solid #2fb68a;
+}
+
+.request-decision-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.decision-icon {
+  width: 34px;
+  height: 34px;
+  min-width: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #fce8c9;
+  color: #a65d08;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.assigned-decision .decision-icon {
+  background: #d5f3e5;
+  color: #16865d;
+}
+
+.request-decision-heading h3 {
+  color: #102d47;
+  font-size: 15px;
+  margin-bottom: 3px;
+}
+
+.request-decision-heading small {
+  color: #71808f;
+  font-size: 12px;
+}
+
+.request-decision-message {
+  margin-top: 14px;
+  color: #45596b;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.request-decision-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-top: 15px;
+  flex-wrap: wrap;
+}
+
+.request-decision-footer span {
+  color: #b36b14;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.request-decision-footer button {
+  background: #102d47;
+  color: white;
+  padding: 9px 15px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.request-decision-footer button:hover {
+  background: #1677c8;
+}
+
+.assigned-caregiver-name {
+  margin-top: 12px;
+  color: #45596b;
+  font-size: 14px;
+}

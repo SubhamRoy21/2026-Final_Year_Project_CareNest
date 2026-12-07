@@ -1,0 +1,184 @@
+
+.caregiver-login-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 35px 20px;
+  background: #eef7fc;
+}
+
+.caregiver-login-card {
+  width: 100%;
+  max-width: 460px;
+  padding: 38px;
+  background: #ffffff;
+  border: 1px solid #e2eaf0;
+  border-radius: 16px;
+  box-shadow: 0 12px 40px rgba(16, 45, 71, 0.08);
+}
+
+.caregiver-login-brand {
+  display: block;
+  text-align: center;
+  color: #102d47;
+  font-size: 25px;
+  font-weight: 800;
+  text-decoration: none;
+  margin-bottom: 28px;
+}
+
+.caregiver-login-brand span:first-child {
+  color: #1677c8;
+}
+
+.caregiver-login-icon {
+  width: 65px;
+  height: 65px;
+  margin: 0 auto 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #eef7fc;
+  border-radius: 18px;
+  font-size: 30px;
+}
+
+.caregiver-login-heading {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.caregiver-login-heading h1 {
+  color: #102d47;
+  font-size: 28px;
+  margin: 8px 0;
+}
+
+.caregiver-login-heading > p:last-child {
+  color: #71808f;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.caregiver-login-field {
+  margin-bottom: 19px;
+}
+
+.caregiver-login-field label {
+  display: block;
+  color: #172b3a;
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.caregiver-login-field input {
+  width: 100%;
+  height: 47px;
+  padding: 0 13px;
+  border: 1px solid #dce5ec;
+  border-radius: 7px;
+  outline: none;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 14px;
+  color: #172b3a;
+  background: #ffffff;
+}
+
+.caregiver-login-field input:focus {
+  border-color: #1677c8;
+  box-shadow: 0 0 0 3px rgba(22, 119, 200, 0.1);
+}
+
+.caregiver-password-wrapper {
+  position: relative;
+}
+
+.caregiver-password-wrapper input {
+  padding-right: 65px;
+}
+
+.caregiver-password-wrapper button {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: #1677c8;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.caregiver-login-error {
+  padding: 11px 13px;
+  margin-bottom: 17px;
+  background: #fff0ef;
+  color: #b33d32;
+  border: 1px solid #f4ceca;
+  border-radius: 7px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.caregiver-login-btn {
+  width: 100%;
+  height: 48px;
+  margin-top: 5px;
+  background: #1677c8;
+  color: #ffffff;
+  border: none;
+  border-radius: 7px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.caregiver-login-btn:hover {
+  background: #105f9f;
+}
+
+.caregiver-login-help {
+  display: flex;
+  gap: 11px;
+  padding: 14px;
+  margin-top: 22px;
+  background: #f4f8fb;
+  border-radius: 8px;
+}
+
+.caregiver-login-help span {
+  font-size: 18px;
+}
+
+.caregiver-login-help p {
+  color: #71808f;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.caregiver-login-bottom {
+  margin-top: 24px;
+  text-align: center;
+  color: #71808f;
+  font-size: 13px;
+}
+
+.caregiver-login-bottom a {
+  color: #1677c8;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+@media (max-width: 500px) {
+  .caregiver-login-card {
+    padding: 27px 20px;
+  }
+
+  .caregiver-login-heading h1 {
+    font-size: 24px;
+  }
+}

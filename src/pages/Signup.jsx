@@ -55,24 +55,24 @@ function Signup() {
 
             <span className="signup-tag">FOR CAREGIVERS</span>
 
-            <h2>I'm looking for work</h2>
+            <h2>I'm a Caregiver</h2>
 
             <p>
-              Join the CareNest caregiver workforce,
-              showcase your skills and experience, and
-              connect with families needing care.
+              Access your personal CareNest account to
+              view your registered professional information
+              and caregiver profile.
             </p>
 
             <ul>
-              <li>Create your caregiver profile</li>
-              <li>Share skills and experience</li>
-              <li>Manage availability</li>
-              <li>Explore care opportunities</li>
+              <li>View your personal profile</li>
+              <li>View qualifications and certifications</li>
+              <li>Check your professional experience</li>
+              <li>Download your caregiver profile as PDF</li>
             </ul>
 
-            <button className="signup-card-btn disabled-btn" disabled>
-              Coming Soon
-            </button>
+            <Link to="/caregiver-login" className="signup-card-btn">
+              Caregiver Login →
+            </Link>
 
           </div>
 

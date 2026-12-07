@@ -1,4 +1,5 @@
 
+import { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 
 function ClientHome() {
@@ -11,19 +12,28 @@ function ClientHome() {
   const clientName = client?.name || 'Client';
 
   // GET REQUESTS BELONGING TO THE CURRENT CLIENT
+const [clientRequests, setClientRequests] = useState(() => {
   const allRequests = JSON.parse(
     localStorage.getItem('carenestRequests') || '[]'
   );
 
-  const clientRequests = allRequests.filter(
+  return allRequests.filter(
     request => request.clientEmail === client?.email
   );
+});
 
-  const totalRequests = clientRequests.length;
+const totalRequests = clientRequests.length;
 
-  const pendingRequests = clientRequests.filter(
-    request => request.status === 'Pending'
-  ).length;
+const pendingRequests = clientRequests.filter(
+  request => request.status === 'Pending'
+).length;
+
+// UNREAD HR NOTIFICATIONS
+const unreadUnableRequests = clientRequests.filter(
+  request =>
+    request.status === 'Unable to Fulfil' &&
+    !request.clientNotificationRead
+);
 
   // DISPLAY THE MOST RECENT THREE REQUESTS
   const recentRequests = [...clientRequests]
@@ -66,6 +76,28 @@ function ClientHome() {
     localStorage.removeItem('carenestCurrentClient');
     navigate('/client-login');
   }
+  function handleMarkNotificationRead(requestId) {
+  const allRequests = JSON.parse(
+    localStorage.getItem('carenestRequests') || '[]'
+  );
+
+  const updatedRequests = allRequests.map(request =>
+    request.id === requestId
+      ? { ...request, clientNotificationRead: true }
+      : request
+  );
+
+  localStorage.setItem(
+    'carenestRequests',
+    JSON.stringify(updatedRequests)
+  );
+
+  setClientRequests(
+    updatedRequests.filter(
+      request => request.clientEmail === client?.email
+    )
+  );
+}
 
   return (
     <div className="client-dashboard">
@@ -161,6 +193,55 @@ function ClientHome() {
             </Link>
           </section>
 
+{/* HR DECISION NOTIFICATIONS */}
+{unreadUnableRequests.length > 0 && (
+  <section className="client-notifications-section">
+
+    {unreadUnableRequests.map(request => (
+      <div className="client-alert-card" key={request.id}>
+
+        <div className="client-alert-icon">
+          !
+        </div>
+
+        <div className="client-alert-content">
+          <div className="client-alert-heading">
+            <h3>Care Request Update</h3>
+            <span>Unable to Fulfil</span>
+          </div>
+
+          <p>
+            Your request for <b>{request.careType}</b> could not
+            currently be accommodated.
+          </p>
+
+          <p className="client-alert-response">
+            {request.hrResponse ||
+              'We are currently unable to fulfil this request due to availability or scheduling constraints. We apologise for the inconvenience.'}
+          </p>
+
+          <small>
+            HR decision: {formatDate(request.decisionAt)}
+          </small>
+
+          <div className="client-alert-actions">
+            <Link to="/my-requests">
+              View Request Details →
+            </Link>
+
+            <button
+              onClick={() => handleMarkNotificationRead(request.id)}
+            >
+              Mark as Read
+            </button>
+          </div>
+        </div>
+
+      </div>
+    ))}
+
+  </section>
+)}
           {/* STATISTICS */}
           <section className="client-stat-grid">
 

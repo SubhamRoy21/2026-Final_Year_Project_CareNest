@@ -11,6 +11,7 @@ function ClientRequest() {
 
   const [formData, setFormData] = useState({
     patientName: '',
+    patientGender: '',
     relationship: '',
     careType: '',
     description: '',
@@ -19,7 +20,6 @@ function ClientRequest() {
     startDate: '',
     duration: '',
     hours: '',
-    budget: '',
     caregiverPreference: 'No preference',
     skills: '',
     instructions: ''
@@ -115,6 +115,22 @@ function ClientRequest() {
                   onChange={handleChange}
                   required
                 />
+              </div>
+
+              <div className="request-field">
+                <label>Patient Gender *</label>
+                <select
+                  name="patientGender"
+                  value={formData.patientGender}
+                  onChange={handleChange}
+                  required
+                >
+                  <option value="">Select gender</option>
+                  <option>Male</option>
+                  <option>Female</option>
+                  <option>Other</option>
+                  <option>Prefer not to say</option>
+                </select>
               </div>
 
               <div className="request-field">
@@ -311,23 +327,6 @@ function ClientRequest() {
                   <option>No preference</option>
                   <option>Male</option>
                   <option>Female</option>
-                </select>
-              </div>
-
-              <div className="request-field">
-                <label>Estimated Budget (Monthly)</label>
-                <select
-                  name="budget"
-                  value={formData.budget}
-                  onChange={handleChange}
-                >
-                  <option value="">Select budget range</option>
-                  <option>Below ₹10,000</option>
-                  <option>₹10,000 – ₹15,000</option>
-                  <option>₹15,000 – ₹25,000</option>
-                  <option>₹25,000 – ₹40,000</option>
-                  <option>Above ₹40,000</option>
-                  <option>Negotiable</option>
                 </select>
               </div>
 

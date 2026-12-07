@@ -538,3 +538,186 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* =========================================
+   HR REQUEST REVIEW AND DECISION SYSTEM
+========================================= */
+
+.hr-request-summary {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.hr-review-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.hr-review-card {
+  border: 1px solid #e2eaf0;
+  border-radius: 12px;
+  padding: 22px;
+  background: #ffffff;
+}
+
+.hr-review-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 15px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid #e2eaf0;
+}
+
+.hr-review-card-header h3 {
+  color: #102d47;
+  font-size: 18px;
+  margin-bottom: 4px;
+}
+
+.hr-review-card-header p {
+  color: #71808f;
+  font-size: 13px;
+}
+
+.hr-review-badge {
+  padding: 7px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+  background: #fff5e6;
+  color: #b7791f;
+}
+
+.hr-review-badge.under-review {
+  background: #eaf4ff;
+  color: #1677c8;
+}
+
+.hr-review-badge.assigned {
+  background: #e9f8f1;
+  color: #21845e;
+}
+
+.hr-review-badge.unable-to-fulfil {
+  background: #fff0ed;
+  color: #c0392b;
+}
+
+.hr-review-details {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  padding: 20px 0;
+}
+
+.hr-review-details div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.hr-review-details small,
+.hr-review-description small {
+  color: #71808f;
+  font-size: 12px;
+}
+
+.hr-review-details strong {
+  color: #172b3a;
+  font-size: 13px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.hr-review-description {
+  background: #f5f8fb;
+  border-radius: 9px;
+  padding: 16px;
+  margin-bottom: 18px;
+}
+
+.hr-review-description p {
+  color: #172b3a;
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 5px 0 13px;
+  white-space: pre-wrap;
+}
+
+.hr-existing-assignment,
+.hr-existing-response {
+  font-size: 13px;
+  color: #21845e;
+  margin-bottom: 12px;
+}
+
+.hr-existing-response {
+  color: #1677c8;
+}
+
+.hr-review-form {
+  border-top: 1px solid #e2eaf0;
+  padding-top: 18px;
+}
+
+.hr-review-form h4 {
+  color: #102d47;
+  font-size: 16px;
+  margin-bottom: 15px;
+}
+
+.hr-review-form .request-field {
+  margin-bottom: 15px;
+}
+
+.hr-review-form .request-field label {
+  display: block;
+  margin-bottom: 7px;
+}
+
+.hr-save-decision-btn {
+  background: #1677c8;
+  color: white;
+  border: none;
+  border-radius: 7px;
+  padding: 11px 20px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.hr-save-decision-btn:hover {
+  background: #105f9f;
+}
+
+@media (max-width: 900px) {
+  .hr-review-details {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .hr-request-summary {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .hr-review-card {
+    padding: 15px;
+  }
+
+  .hr-review-card-header {
+    flex-direction: column;
+  }
+
+  .hr-review-details {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .hr-request-summary {
+    grid-template-columns: 1fr;
+  }
+}
