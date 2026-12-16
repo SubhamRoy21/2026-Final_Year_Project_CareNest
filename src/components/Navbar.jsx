@@ -21,9 +21,9 @@ function Navbar() {
           Sign Up
         </Link>
 
-        <Link to="/dashboard" className="login-btn">
-          Admin Login →
-        </Link>
+        <Link to="/admin-login" className="login-btn">
+  System Admin →
+</Link>
       </div>
     </header>
   );

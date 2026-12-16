@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { Link } from "react-router-dom";
+import { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import DashboardNavbar from "../components/DashboardNavbar";
 
 function RequestReviewCard({ request, onSave, formatDate, caregivers }) {
@@ -171,32 +171,6 @@ function RequestReviewCard({ request, onSave, formatDate, caregivers }) {
         </div>
 
         {decision === "Assigned" && (
-  <div className="request-field">
-    <label>Assigned Caregiver *</label>
-
-    <select
-      value={assignedCaregiverEmail}
-      onChange={(e) => setAssignedCaregiverEmail(e.target.value)}
-      required
-    >
-      <option value="">Select an active caregiver</option>
-
-      {caregivers.map((caregiver) => (
-        <option key={caregiver.id} value={caregiver.email}>
-          {caregiver.name} — {caregiver.specialization || "Caregiver"}
-        </option>
-      ))}
-    </select>
-
-    {caregivers.length === 0 && (
-      <small>
-        No active caregivers available. Add or activate a caregiver first.
-      </small>
-    )}
-  </div>
-)}
-
-        {decision === "Assigned" && (
           <div className="request-field">
             <label>Assigned Caregiver *</label>
 
@@ -231,6 +205,13 @@ function RequestReviewCard({ request, onSave, formatDate, caregivers }) {
   );
 }
 function Dashboard() {
+  const navigate = useNavigate();
+
+  // Read the logged-in HR account once when the dashboard mounts.
+  const [hr] = useState(() =>
+    JSON.parse(localStorage.getItem('carenestCurrentHR') || 'null')
+  );
+
   // LOAD CLIENT REQUESTS
   const [clientRequests, setClientRequests] = useState(() => {
     return JSON.parse(localStorage.getItem("carenestRequests") || "[]");
@@ -243,6 +224,15 @@ function Dashboard() {
     );
   });
 
+  // Redirect users who do not have an HR session.
+  useEffect(() => {
+    if (!hr) {
+      navigate('/hr-login', { replace: true });
+    }
+  }, [hr, navigate]);
+
+  // Keep the component mounted until the redirect takes place.
+  if (!hr) return null;
 
   // UPDATE REQUEST STATUS
   // SAVE HR DECISION
@@ -299,13 +289,11 @@ function Dashboard() {
         <div className="dashboard-title">
           <div>
             <p className="small-heading">HR MANAGEMENT</p>
-            <h1>Good morning, Admin.</h1>
+            <h1>Good morning, {hr.name}.</h1>
             <p>Here is today's caregiver workforce overview.</p>
           </div>
 
-          <Link to="/caregiver-management" className="primary-btn">
-            + Add Caregiver
-          </Link>
+          
         </div>
 
         {/* STATISTICS */}
@@ -556,13 +544,13 @@ function Dashboard() {
         {/* HR MODULES */}
         <h2 className="modules-title">HR Modules</h2>
 
-        <div className="module-grid">
-          <div className="module-card">
-            <div>👤</div>
-            <h3>Caregiver Management</h3>
-            <p>
-              Manage caregiver profiles, skills, experience and certifications.
-            </p>
+        <div className="modules-grid">
+          <div className="module-card" onClick={() => navigate('/hr-caregivers')} style={{ cursor: 'pointer' }}>
+        <div>👤</div>
+        <h3>Caregiver Directory</h3>
+         <p>
+          View caregiver profiles, skills, experience and certifications.
+         </p>
           </div>
 
           <div className="module-card">

@@ -1,8 +1,14 @@
 
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 
 function CaregiverManagement() {
+  const navigate = useNavigate();
+
+  const admin = JSON.parse(
+    localStorage.getItem('carenestCurrentAdmin') || 'null'
+  );
+
   const [caregivers, setCaregivers] = useState([]);
   const [search, setSearch] = useState('');
   const [showForm, setShowForm] = useState(false);
@@ -28,6 +34,11 @@ function CaregiverManagement() {
   };
 
   const [formData, setFormData] = useState(emptyForm);
+    useEffect(() => {
+    if (!admin) {
+      navigate('/admin-login', { replace: true });
+    }
+  }, [admin, navigate]);
 
   useEffect(() => {
     loadCaregivers();
@@ -222,25 +233,25 @@ function CaregiverManagement() {
     <div className="caregiver-management-page">
 
       <header className="caregiver-management-header">
-        <Link to="/dashboard" className="management-brand">
-          <span>✦</span> Care<span>Nest</span>
-        </Link>
+  <Link to="/admin-dashboard" className="management-brand">
+    <span>✦</span> Care<span>Nest</span>
+  </Link>
 
-        <div className="management-header-right">
-          <span>HR / Admin Panel</span>
-          <Link to="/dashboard">← Back to Dashboard</Link>
-        </div>
-      </header>
+  <div className="management-header-right">
+    <span>System Administrator Panel</span>
+    <Link to="/admin-dashboard">← Back to Dashboard</Link>
+  </div>
+</header>
 
       <main className="caregiver-management-main">
 
         <section className="management-welcome">
           <div>
-            <p className="small-heading">HR MANAGEMENT</p>
+            <p className="small-heading">SYSTEM ADMINISTRATION</p>
             <h1>Caregiver Management</h1>
             <p>
-              Create and maintain caregiver profiles, professional
-              information and login credentials.
+              Add, update and manage caregiver profiles, professional
+information and login credentials across the platform.
             </p>
           </div>
 

@@ -1,0 +1,156 @@
+
+.admin-dashboard {
+  min-height: 100vh;
+  background: #eef7fc;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #172b3a;
+}
+
+.admin-header {
+  background: #102d47;
+  color: white;
+  padding: 18px 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.admin-header h2 {
+  margin: 0;
+  font-size: 25px;
+}
+
+.admin-header span {
+  font-size: 13px;
+  color: #c5d8e8;
+}
+
+.admin-user {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.admin-user button {
+  background: #1677c8;
+  color: white;
+  border: none;
+  padding: 9px 18px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.admin-main {
+  max-width: 1200px;
+  margin: auto;
+  padding: 40px 25px;
+}
+
+.admin-welcome {
+  margin-bottom: 30px;
+}
+
+.admin-welcome h1 {
+  font-size: 28px;
+  margin-bottom: 8px;
+  color: #102d47;
+}
+
+.admin-welcome p {
+  color: #71808f;
+}
+
+.admin-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  margin-bottom: 45px;
+}
+
+.admin-stat-card {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(16, 45, 71, 0.07);
+  border-left: 4px solid #1677c8;
+}
+
+.admin-stat-card h3 {
+  margin: 0 0 12px;
+  font-size: 19px;
+  color: #102d47;
+}
+
+.admin-stat-card p {
+  margin: 0;
+  color: #71808f;
+  font-size: 14px;
+}
+
+.admin-management h2 {
+  color: #102d47;
+  margin-bottom: 20px;
+}
+
+.admin-management-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.admin-management-card {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(16, 45, 71, 0.07);
+}
+
+.admin-management-card h3 {
+  color: #102d47;
+  margin-top: 0;
+}
+
+.admin-management-card p {
+  color: #71808f;
+  font-size: 14px;
+  line-height: 1.6;
+  min-height: 45px;
+}
+
+.admin-management-card button {
+  background: #1677c8;
+  color: white;
+  border: none;
+  padding: 11px 17px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.admin-management-card button:hover {
+  background: #105f9f;
+}
+
+.admin-management-card button:disabled {
+  background: #aab8c4;
+  cursor: not-allowed;
+}
+
+@media (max-width: 768px) {
+  .admin-stats,
+  .admin-management-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-header {
+    padding: 15px 20px;
+  }
+
+  .admin-main {
+    padding: 25px 18px;
+  }
+
+  .admin-welcome h1 {
+    font-size: 23px;
+  }
+}

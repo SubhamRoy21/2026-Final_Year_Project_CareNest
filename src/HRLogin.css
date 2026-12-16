@@ -1,0 +1,93 @@
+
+.hr-login-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30px 20px;
+  background: linear-gradient(135deg, #eef7fc, #dceefa);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.hr-login-card {
+  width: 100%;
+  max-width: 430px;
+  padding: 42px 38px;
+  background: #ffffff;
+  border-radius: 18px;
+  box-shadow: 0 12px 40px rgba(16, 45, 71, 0.12);
+  border: 1px solid #e2eaf0;
+}
+
+.hr-login-card h1 {
+  color: #102d47;
+  font-size: 28px;
+  margin: 0 0 10px;
+  text-align: center;
+}
+
+.hr-login-card p {
+  color: #71808f;
+  text-align: center;
+  font-size: 14px;
+  margin-bottom: 30px;
+  line-height: 1.6;
+}
+
+.hr-login-card label {
+  display: block;
+  color: #102d47;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.hr-login-card input {
+  width: 100%;
+  padding: 13px 14px;
+  border: 1px solid #d5e0e9;
+  border-radius: 8px;
+  font-size: 14px;
+  margin-bottom: 20px;
+  outline: none;
+  box-sizing: border-box;
+  transition: border 0.2s, box-shadow 0.2s;
+}
+
+.hr-login-card input:focus {
+  border-color: #1677c8;
+  box-shadow: 0 0 0 3px rgba(22, 119, 200, 0.12);
+}
+
+.hr-login-card button {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 8px;
+  background: #1677c8;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.hr-login-card button:hover {
+  background: #105f9f;
+  transform: translateY(-1px);
+}
+
+.hr-login-card a {
+  color: #1677c8;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.hr-login-card a:hover {
+  text-decoration: underline;
+}
+
+.hr-login-card .login-footer {
+  margin-top: 24px;
+  font-size: 13px;
+}
