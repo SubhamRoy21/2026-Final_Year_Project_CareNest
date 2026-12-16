@@ -13,7 +13,6 @@ function Navbar() {
         <Link to="/">Home</Link>
         <a href="/#features">Features</a>
         <a href="/#how">How It Works</a>
-        <Link to="/dashboard">Dashboard</Link>
       </nav>
 
       <div className="navbar-actions">
@@ -21,9 +20,13 @@ function Navbar() {
           Sign Up
         </Link>
 
+        <Link to="/hr-login" className="login-btn">
+          HR Login →
+        </Link>
+
         <Link to="/admin-login" className="login-btn">
-  System Admin →
-</Link>
+          System Admin →
+        </Link>
       </div>
     </header>
   );

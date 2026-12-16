@@ -73,7 +73,9 @@ function AdminDashboard() {
             <div className="admin-management-card">
               <h3>Client Management</h3>
               <p>View and manage registered client accounts.</p>
-              <button disabled>Coming Soon</button>
+              <button onClick={() => navigate('/client-management')}>
+  Manage Clients →
+</button>
             </div>
 
             <div className="admin-management-card">

@@ -721,3 +721,27 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* ================= HR DASHBOARD LOGOUT BUTTON ================= */
+
+.dashboard-navbar .admin button {
+  background: #1677c8;
+  color: #ffffff;
+  border: none;
+  padding: 9px 20px;
+  border-radius: 6px;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.dashboard-navbar .admin button:hover {
+  background: #105f9f;
+  box-shadow: 0 3px 8px rgba(22, 119, 200, 0.2);
+}
+
+.dashboard-navbar .admin button:active {
+  transform: scale(0.97);
+}

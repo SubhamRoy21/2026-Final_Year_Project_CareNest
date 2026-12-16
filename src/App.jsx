@@ -19,6 +19,7 @@ import CaregiverManagement from './pages/CaregiverManagement';
 import HRManagement from './pages/HRManagement';
 import HRLogin from './pages/HRLogin';
 import HRCaregiverDirectory from './pages/HRCaregiverDirectory';
+import ClientManagement from './pages/ClientManagement';
 import './App.css';
 import './Dashboard.css';
 import './ClientAuth.css';
@@ -66,6 +67,10 @@ function App() {
       <Route path="/admin-dashboard" element={<AdminDashboard />} />
       <Route path="/hr-management" element={<HRManagement />} />
       <Route path="/hr-login" element={<HRLogin />} />
+      <Route
+  path="/client-management"
+  element={<ClientManagement />}
+/>
       
     </Routes>
   );

@@ -16,3 +16,80 @@ nav a {
     text-decoration: none;
     margin-left: 25px;
 }
+
+/* ===== HR Dashboard Navbar ===== */
+
+.dashboard-navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.dashboard-navbar .admin {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  white-space: nowrap;
+}
+
+.dashboard-navbar .admin-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #1677c8;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.dashboard-navbar .admin span {
+  color: #102d47;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.dashboard-navbar .admin button {
+  background: #1677c8;
+  color: #ffffff;
+  border: none;
+  padding: 9px 18px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.dashboard-navbar .admin button:hover {
+  background: #105f9f;
+  transform: translateY(-1px);
+}
+
+.dashboard-navbar .admin button:active {
+  transform: translateY(0);
+}
+
+@media (max-width: 900px) {
+  .dashboard-navbar {
+    flex-wrap: wrap;
+  }
+
+  .dashboard-navbar .admin {
+    margin-left: auto;
+  }
+}
+
+@media (max-width: 600px) {
+  .dashboard-navbar .admin span {
+    font-size: 12px;
+  }
+
+  .dashboard-navbar .admin button {
+    padding: 8px 12px;
+    font-size: 12px;
+  }
+}

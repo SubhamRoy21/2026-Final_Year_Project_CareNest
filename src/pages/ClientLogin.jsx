@@ -49,11 +49,13 @@ function ClientLogin() {
       }
 
       const newClient = {
-        name: formData.name,
-        phone: formData.phone,
-        email: email,
-        password: formData.password
-      };
+  id: Date.now(),
+  name: formData.name.trim(),
+  phone: formData.phone.trim(),
+  email: email,
+  password: formData.password,
+  status: 'Active'
+};
 
       clients.push(newClient);
 
@@ -88,6 +90,13 @@ function ClientLogin() {
       alert('Invalid email or password!');
       return;
     }
+    if (
+  matchedClient.status &&
+  matchedClient.status.toLowerCase() !== 'active'
+) {
+  alert('Your account is inactive. Please contact CareNest administration.');
+  return;
+}
 
     localStorage.setItem(
       'carenestCurrentClient',
