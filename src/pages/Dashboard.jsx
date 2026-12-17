@@ -365,6 +365,19 @@ setRecommendations([]);
               </small>
             )}
           </div>
+                )}
+
+        {decision === "Unable to Fulfil" && (
+          <div className="request-field">
+            <label>Reason for Unable to Fulfil *</label>
+            <textarea
+              value={hrResponse}
+              onChange={(e) => setHrResponse(e.target.value)}
+              placeholder="Explain why this request cannot be fulfilled..."
+              rows="4"
+              required
+            />
+          </div>
         )}
 
         <button type="submit" className="hr-save-decision-btn">
