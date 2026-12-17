@@ -3,6 +3,67 @@ import { useNavigate } from 'react-router-dom';
 import DashboardNavbar from "../components/DashboardNavbar";
 
 function RequestReviewCard({ request, onSave, formatDate, caregivers }) {
+  const [recommendations, setRecommendations] = useState([]);
+  const [showRecommendations, setShowRecommendations] = useState(
+  request.status !== "Assigned" && request.status !== "Unable to Fulfil"
+);
+const [loadingRecommendations, setLoadingRecommendations] = useState(false);
+const [recommendationError, setRecommendationError] = useState('');
+async function generateRecommendations() {
+  setLoadingRecommendations(true);
+  setRecommendationError('');
+  setRecommendations([]);
+
+  const convertToList = (value) =>
+    (value || '')
+      .split(',')
+      .map((item) => item.trim().toLowerCase())
+      .filter(Boolean);
+
+  const schedule = (request.schedule || '').toLowerCase();
+
+  let requiredShift = '';
+
+  if (schedule === 'night shift') {
+    requiredShift = 'night';
+  } else if (schedule === 'day shift') {
+    requiredShift = 'morning';
+  }
+
+  const requestData = {
+    required_skills: convertToList(request.skills),
+    minimum_experience: Number(request.minimumExperience || 0),
+    required_certifications: convertToList(request.requiredCertifications),
+    preferred_languages: convertToList(request.preferredLanguages),
+    required_days: convertToList(request.requiredDays),
+    required_shift: requiredShift
+  };
+
+  try {
+    const response = await fetch('http://127.0.0.1:8000/recommend', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify(requestData)
+    });
+
+    if (!response.ok) {
+      throw new Error('Failed to generate recommendations.');
+    }
+
+    const data = await response.json();
+
+    setRecommendations(data.recommendations || []);
+  } catch (error) {
+    console.error('Recommendation API error:', error);
+    setRecommendationError(
+      'Unable to generate recommendations. Please check whether the backend server is running.'
+    );
+  } finally {
+    setLoadingRecommendations(false);
+  }
+}
   const [decision, setDecision] = useState(
     request.status === "Assigned"
       ? "Assigned"
@@ -49,7 +110,8 @@ function RequestReviewCard({ request, onSave, formatDate, caregivers }) {
       hrResponse: hrResponse.trim(),
       decisionAt: new Date().toISOString(),
     });
-
+setShowRecommendations(false);
+setRecommendations([]);
     alert("Request decision saved successfully!");
   }
 
@@ -152,6 +214,114 @@ function RequestReviewCard({ request, onSave, formatDate, caregivers }) {
           Previous HR Response: {request.hrResponse}
         </p>
       )}
+     
+{/* AI CAREGIVER RECOMMENDATIONS */}
+<div className="recommendation-section">
+  <div className="recommendation-heading">
+    <div>
+      <span className="recommendation-eyebrow">SMART MATCHING SYSTEM</span>
+      <h3>Recommended Caregivers</h3>
+      <p>AI-assisted recommendations based on client requirements.</p>
+    </div>
+
+    <button
+      type="button"
+      className="recommendation-generate-btn"
+      onClick={generateRecommendations}
+      disabled={loadingRecommendations}
+    >
+      {loadingRecommendations ? 'Generating...' : '✦ Get Recommendations'}
+    </button>
+  </div>
+
+  {recommendationError && (
+    <p className="recommendation-error">{recommendationError}</p>
+  )}
+
+  {recommendations.length > 0 && (
+    <>
+      <div className="recommendation-result-info">
+        <span>
+          <strong>{recommendations.length}</strong> caregivers evaluated
+        </span>
+        <span>Ranked by weighted compatibility score</span>
+      </div>
+
+      <div className="recommendation-card-grid">
+        {recommendations.map((caregiver) => (
+          <div
+            key={caregiver.caregiver_id}
+            className={`recommendation-card ${
+              caregiver.rank === 1 ? 'top-recommendation' : ''
+            }`}
+          >
+            <div className="recommendation-card-top">
+              <span className="recommendation-rank">
+                #{caregiver.rank} {caregiver.rank === 1 ? 'Top Match' : 'Match'}
+              </span>
+
+              {caregiver.rank === 1 && (
+                <span className="top-match-label">BEST MATCH</span>
+              )}
+            </div>
+
+            <div className="recommendation-caregiver-info">
+              <div className="recommendation-avatar">
+                {caregiver.name.charAt(0).toUpperCase()}
+              </div>
+
+              <div>
+                <h4>{caregiver.name}</h4>
+                <p>{caregiver.location}</p>
+              </div>
+            </div>
+
+            <div className="recommendation-score-area">
+              <div className="recommendation-score-text">
+                <span>Match Compatibility</span>
+                <strong>{caregiver.final_score}%</strong>
+              </div>
+
+              <div className="recommendation-progress">
+                <div
+                  style={{ width: `${caregiver.final_score}%` }}
+                ></div>
+              </div>
+            </div>
+
+            <div className="recommendation-meta">
+              <div>
+                <span>Experience</span>
+                <strong>{caregiver.experience_years} Years</strong>
+              </div>
+
+              <div>
+                <span>Preferred Shift</span>
+                <strong>
+                  {caregiver.preferred_shift.join(', ')}
+                </strong>
+              </div>
+            </div>
+
+            <div className="recommendation-skills">
+              <span>Matched Skills</span>
+
+              <div className="recommendation-tags">
+                {caregiver.matched_skills.length > 0 ? (
+                  caregiver.matched_skills.map((skill) => (
+                    <span key={skill}>{skill}</span>
+                  ))
+                ) : (
+                  <small>No matching skills</small>
+                )}
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </>
+  )}
+</div>
 
       <form className="hr-review-form" onSubmit={handleSave}>
         <h4>HR Decision</h4>

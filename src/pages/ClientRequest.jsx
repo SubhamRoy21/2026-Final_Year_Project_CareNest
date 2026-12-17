@@ -9,21 +9,25 @@ function ClientRequest() {
     localStorage.getItem('carenestCurrentClient') || 'null'
   );
 
-  const [formData, setFormData] = useState({
-    patientName: '',
-    patientGender: '',
-    relationship: '',
-    careType: '',
-    description: '',
-    location: '',
-    schedule: '',
-    startDate: '',
-    duration: '',
-    hours: '',
-    caregiverPreference: 'No preference',
-    skills: '',
-    instructions: ''
-  });
+const [formData, setFormData] = useState({
+  patientName: '',
+  patientGender: '',
+  relationship: '',
+  careType: '',
+  description: '',
+  location: '',
+  schedule: '',
+  startDate: '',
+  duration: '',
+  hours: '',
+  caregiverPreference: 'No preference',
+  skills: '',
+  minimumExperience: '',
+  requiredDays: '',
+  preferredLanguages: '',
+  requiredCertifications: '',
+  instructions: ''
+});
 
   function handleChange(e) {
     setFormData({
@@ -287,7 +291,28 @@ function ClientRequest() {
                   <option>Flexible</option>
                 </select>
               </div>
+<div className="request-field">
+  <label>Minimum Caregiver Experience (Years)</label>
+  <input
+    type="number"
+    name="minimumExperience"
+    min="0"
+    placeholder="Example: 3"
+    value={formData.minimumExperience}
+    onChange={handleChange}
+  />
+</div>
 
+<div className="request-field">
+  <label>Required Days</label>
+  <input
+    type="text"
+    name="requiredDays"
+    placeholder="Example: Monday, Tuesday, Wednesday"
+    value={formData.requiredDays}
+    onChange={handleChange}
+  />
+</div>
             </div>
 
           </section>
@@ -329,7 +354,27 @@ function ClientRequest() {
                   <option>Female</option>
                 </select>
               </div>
+<div className="request-field">
+  <label>Preferred Languages</label>
+  <input
+    type="text"
+    name="preferredLanguages"
+    placeholder="Example: Bengali, Hindi, English"
+    value={formData.preferredLanguages}
+    onChange={handleChange}
+  />
+</div>
 
+<div className="request-field">
+  <label>Required Certifications</label>
+  <input
+    type="text"
+    name="requiredCertifications"
+    placeholder="Example: First Aid, Basic Nursing"
+    value={formData.requiredCertifications}
+    onChange={handleChange}
+  />
+</div>
             </div>
 
             <div className="request-field">
